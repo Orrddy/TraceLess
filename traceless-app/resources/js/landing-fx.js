@@ -363,9 +363,32 @@ function startCrawlers() {
     });
 }
 
+function startCrawlersAfterIntro() {
+    const launch = () => {
+        if (
+            document.documentElement.classList.contains('intro-gate-pending') ||
+            document.documentElement.classList.contains('is-page-loading')
+        ) {
+            window.setTimeout(launch, 120);
+            return;
+        }
+        startCrawlers();
+    };
+
+    window.addEventListener('traceless:intro-complete', launch, { once: true });
+}
+
 export function initLandingEffects() {
     initTypewriter();
     initDevicePanel();
     initRipple();
-    startCrawlers();
+
+    // The crawler overlay is deliberately topmost. Starting it before the
+    // intro finishes would put spiders over the film; wait for the gate and
+    // post-film loader to clear first.
+    if (document.documentElement.classList.contains('intro-gate-pending')) {
+        startCrawlersAfterIntro();
+    } else {
+        startCrawlers();
+    }
 }

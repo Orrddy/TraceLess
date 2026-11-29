@@ -418,3 +418,17 @@ docs: README.md (status/log), this file, BRAND.md (design reference)
   review. The reset action is a plain GET link to avoid the Livewire 419 reset
   failure.
 - Tests: 236 PHP / 1,067 assertions; 17 Python; Pint clean.
+
+### 2026-11-29 — intro audio/mobile/crawler timing
+
+- Audible autoplay is attempted first. Where the browser blocks it, playback
+  continues muted and the first pointer/key gesture automatically turns sound
+  on; the on-screen control then lets the viewer sound off. A fully blocked
+  player’s fallback Play control now starts with sound.
+- Mobile intro uses a dynamic viewport (`100dvh`) with full-bleed cover video,
+  safe-area HUD and no scroll; tested at 390×844.
+- Landing crawlers are no longer started during the film. `landing-fx` waits for
+  `traceless:intro-complete` and for the post-film loader to clear before creating
+  the two crawler overlays. Verified absent during the intro and present after.
+- Docker now installs the tracked Nairaland scanner override at build time, so
+  deep scans do not depend on a writable upstream clone at runtime.

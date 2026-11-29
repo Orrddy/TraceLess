@@ -75,6 +75,7 @@ export function initIntroGate() {
         if (settled) return;
         settled = true;
         document.removeEventListener('keydown', blockMediaKeys, true);
+        removeFirstGestureSound();
         video.pause();
         if (completed) markComplete();
 
@@ -90,6 +91,25 @@ export function initIntroGate() {
             root.classList.remove('intro-gate-pending', 'intro-gate-complete', 'intro-gate-active');
             gate.remove();
         }, removalDelay);
+    };
+
+    const unlockSound = (event) => {
+        if (settled || !video.muted) return;
+        if (event?.target instanceof Element && event.target.closest('[data-intro-sound], [data-intro-play]')) return;
+        video.muted = false;
+        updateSound();
+        removeFirstGestureSound();
+    };
+
+    const removeFirstGestureSound = () => {
+        document.removeEventListener('pointerdown', unlockSound, true);
+        document.removeEventListener('keydown', unlockSound, true);
+    };
+
+    const armFirstGestureSound = () => {
+        if (settled || !video.muted) return;
+        document.addEventListener('pointerdown', unlockSound, true);
+        document.addEventListener('keydown', unlockSound, true);
     };
 
     const blockMediaKeys = (event) => {
@@ -126,7 +146,8 @@ export function initIntroGate() {
                         async () => {
                             playButton.hidden = true;
                             try {
-                                video.muted = true;
+                                // A user gesture can start the film with sound.
+                                video.muted = false;
                                 await video.play();
                             } catch (finalError) {
                                 finishGate({ completed: false });
@@ -141,6 +162,7 @@ export function initIntroGate() {
             }
         }
         updateSound();
+        if (video.muted) armFirstGestureSound();
     };
 
     video.addEventListener('timeupdate', () => {
@@ -164,6 +186,7 @@ export function initIntroGate() {
     if (soundButton) {
         soundButton.hidden = true;
         soundButton.addEventListener('click', async () => {
+            removeFirstGestureSound();
             video.muted = !video.muted;
             updateSound();
             if (video.paused) {
