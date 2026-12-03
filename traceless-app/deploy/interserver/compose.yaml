@@ -1,0 +1,52 @@
+name: traceless
+
+services:
+  app:
+    image: ghcr.io/orrddy/traceless:5217964978663e0498e23be868c4132a1a64f375
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      HOME: /var/www
+    expose:
+      - "8080"
+    volumes:
+      - traceless_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/up || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 90s
+      retries: 5
+    stop_grace_period: 90s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  traceless_data:
+  caddy_data:
+  caddy_config:
+

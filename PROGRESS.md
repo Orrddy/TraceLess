@@ -432,3 +432,24 @@ docs: README.md (status/log), this file, BRAND.md (design reference)
   the two crawler overlays. Verified absent during the intro and present after.
 - Docker now installs the tracked Nairaland scanner override at build time, so
   deep scans do not depend on a writable upstream clone at runtime.
+
+### 2026-12-03 — production moved to InterServer
+
+- New production host: InterServer KVM Linux VPS in the US, `69.10.50.183`,
+  Ubuntu 26.04, 1 slice (~1.6 GiB visible RAM), 38 GB SSD, 3 GiB total swap.
+- Docker Engine 29 + Compose 2.40; app image
+  `ghcr.io/orrddy/traceless:5217964978663e0498e23be868c4132a1a64f375` runs as a
+  single container with nginx, PHP-FPM, scan/default queues and scheduler.
+- Caddy 2 terminates TLS for `traceless.orrddy.store`; Let's Encrypt certificate
+  issued 2026-12-03, expires 2027-03-03.
+- Vercel DNS: removed the Altare CNAME and added `A traceless 69.10.50.183`.
+- Neon Postgres kept; all migrations including `quick_scan_records` applied.
+  Existing scans/findings and admin audit data are intact.
+- Fixed two VPS-specific issues: dropped Altare's libpq `endpoint` option and
+  set `HOME=/var/www` so queue workers no longer attempt to read a client
+  certificate under `/root`.
+- Live verification: `/up`, `/`, `/quick-scan`, `/media/intro.mp4` all 200;
+  real ten-source quick scan returned six username matches and persisted the
+  admin audit row, which was then removed from QA.
+- SSH is key-only; the exposed initial root password was rotated. UFW allows
+  22/80/443 only. Daily `/data` tar backup at 02:15 with 14-day retention.

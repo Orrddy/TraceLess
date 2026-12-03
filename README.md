@@ -10,10 +10,10 @@ no scan runs without a recorded ownership attestation.
 
 > **Status: v1.0 public beta — live at https://traceless.orrddy.store.**
 > Free during the beta: snapshot scans, two-hour deep scans, monitoring and
-> reports are open to every account. The app runs on Altare as one Docker
-> container (nginx + PHP-FPM + scan/default queue workers + scheduler) with Neon
-> Postgres, Resend mail, four-provider IP intelligence and a Vercel-style
-> light/dark interface. Admin console covers users, scan forensics, sign-in
+> reports are open to every account. The app runs on InterServer as one Docker
+> container (nginx + PHP-FPM + scan/default queue workers + scheduler) behind
+> Caddy, with Neon Postgres, Resend mail, four-provider IP intelligence and a
+> Vercel-style light/dark interface. Admin console covers users, scan forensics, sign-in
 > locations, monitoring and account states. Billing arrives in v2.0.
 > Current state and launch plan: [PROGRESS.md](PROGRESS.md).
 > Source inventory and scan limits: [SCANNING.md](SCANNING.md).
@@ -62,6 +62,7 @@ no scan runs without a recorded ownership attestation.
 | 2026-11-18 | First production deploy (weeny.cloud), real-server deploy constraints fixed |
 | 2026-11-19 | Administration panel: roles, users, activity log; operations surface: scan inspector, failed-job console, email delivery log, worker/scheduler heartbeats and `ops:alert` |
 | 2026-11-23 | Migrated production to Altare (Docker image, custom domain, HTTPS), stopped the old weeny instance |
+| 2026-12-03 | Migrated production to a 2 GB InterServer KVM VPS after Altare's runtime outage: Docker Compose + Caddy, A record moved, Let's Encrypt certificate, queues verified, daily `/data` backup |
 | 2026-11-23 | CI pipeline moved to the repo root and made green (tests + GHCR image builds) |
 | 2026-11-23 | Vercel-style dashboard and app-wide light/dark brand; landing page rebuilt with product film, marquee, checks slider, rotating Nevera wordmark, typing headline and two word-eating crawlers |
 | 2026-11-23 | IP intelligence engine: four providers, 48h cache, single-flight analysis, weighted risk score, public JSON endpoint, honest 503/422 states, enriched IP tool with cache countdown |
@@ -80,11 +81,11 @@ no scan runs without a recorded ownership attestation.
 - The `Uptime` workflow probes `/up` every five minutes from GitHub and emails an alert on failure.
 ### Next up (before the 10 December beta)
 
-1. **Deploy the latest image** (`fc5f282`) and verify the new login-history migration, report download and admin console in production.
+1. **Verify the current release** (`5217964`) on InterServer: login OTP, deep scan, report download and admin console.
 2. **Pilot a real deep scan** — measure runtime, source failure rate and tune categories/timeouts; check the two-hour hold, emails and cross-device countdown.
 3. **Resilience** — prove the uptime alert path, run a Neon restore drill and copy `/data` reports nightly.
 4. **Legal + support** — business name, country, support address, subprocessor list on the privacy page.
-5. **Security** — rotate the Resend key, Altare SFTP/API token and IP provider keys; decide public vs private repo.
+5. **Security** — rotate the Resend key and IP provider keys; decide public vs private repo. InterServer root access is key-only.
 6. **Launch surface** — beta waitlist, support inbox, announcement copy; freeze features 1 Dec; go/no-go 8 Dec; launch 10 Dec.
 7. **v2.0 scope** — billing, team seats, image/face deep scans.
 
