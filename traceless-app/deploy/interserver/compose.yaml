@@ -2,7 +2,7 @@ name: traceless
 
 services:
   app:
-    image: ghcr.io/orrddy/traceless:5217964978663e0498e23be868c4132a1a64f375
+    image: ghcr.io/orrddy/traceless:${TRACELESS_IMAGE_TAG:-5217964978663e0498e23be868c4132a1a64f375}
     restart: unless-stopped
     env_file:
       - .env.production

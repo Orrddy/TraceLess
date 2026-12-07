@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -8,9 +8,15 @@
     <title>@yield('title', 'TraceLess · Secure access')</title>
 
     <script>
+        // Resolve the theme before paint so there is no flash. Dark is the
+        // first-visit default; an explicit light choice is still respected.
         (() => {
-            const stored = localStorage.getItem('traceless-theme');
-            document.documentElement.classList.toggle('dark', stored === 'dark');
+            let stored = null;
+            try { stored = localStorage.getItem('traceless-theme'); } catch (error) {}
+            const dark = stored !== 'light';
+            document.documentElement.classList.toggle('dark', dark);
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', dark ? '#05070c' : '#FAFAFA');
         })();
     </script>
 

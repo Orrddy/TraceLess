@@ -18,6 +18,17 @@ class LandingIntroTest extends TestCase
             ->assertSee('data-intro-sound', false);
     }
 
+    public function test_public_layouts_default_to_dark_theme(): void
+    {
+        foreach (['/', '/quick-scan', '/login'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertSee('class="dark"', false)
+                ->assertSee('<meta name="theme-color" content="#05070c">', false)
+                ->assertSee("stored !== 'light'", false);
+        }
+    }
+
     public function test_auth_pages_do_not_render_the_landing_intro_gate(): void
     {
         $this->get('/login')

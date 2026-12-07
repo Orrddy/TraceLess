@@ -1,19 +1,23 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#FAFAFA">
+    <meta name="theme-color" content="#05070c">
     <title>{{ $title ?? 'TraceLess · Know what is public about you' }}</title>
     <meta name="description" content="TraceLess finds the personal information that is publicly available about you, explains the risk, and gives you a removal path for each record.">
 
     <script>
-        // Light by default; the toggle below persists an explicit choice.
+        // Resolve the theme before paint so there is no flash. Dark is the
+        // first-visit default; an explicit light choice is still respected.
         (() => {
-            const stored = localStorage.getItem('traceless-theme');
-            const dark = stored === 'dark';
+            let stored = null;
+            try { stored = localStorage.getItem('traceless-theme'); } catch (error) {}
+            const dark = stored !== 'light';
             document.documentElement.classList.toggle('dark', dark);
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', dark ? '#05070c' : '#FAFAFA');
         })();
     </script>
 
@@ -59,7 +63,7 @@
                         class="v-btn v-btn-ghost h-9 w-9 !px-0"
                         aria-label="Toggle dark mode"
                         x-data="{ dark: document.documentElement.classList.contains('dark') }"
-                        x-on:click="dark = !dark; document.documentElement.classList.toggle('dark', dark); localStorage.setItem('traceless-theme', dark ? 'dark' : 'light')">
+                        x-on:click="dark = !dark; document.documentElement.classList.toggle('dark', dark); localStorage.setItem('traceless-theme', dark ? 'dark' : 'light'); document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#05070c' : '#FAFAFA')">
                     <span class="material-symbols-outlined text-[19px]" x-text="dark ? 'light_mode' : 'dark_mode'">dark_mode</span>
                 </button>
 

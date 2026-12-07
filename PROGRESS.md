@@ -453,3 +453,10 @@ docs: README.md (status/log), this file, BRAND.md (design reference)
   admin audit row, which was then removed from QA.
 - SSH is key-only; the exposed initial root password was rotated. UFW allows
   22/80/443 only. Daily `/data` tar backup at 02:15 with 14-day retention.
+
+### 2026-12-07 — dark theme is the first-visit default
+
+- Landing, auth, quick-scan and signed-in app layouts now render with the dark
+  class by default and use a dark browser theme-color.
+- An explicit light selection in localStorage is still respected; the existing
+  toggle updates the stored choice, theme class and browser chrome.
