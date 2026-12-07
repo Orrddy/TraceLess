@@ -11,7 +11,8 @@ human readers and Crisp AI retrieval.
 | `all-articles.md` | One paste-ready document containing every article |
 | `articles/*.md` | One Markdown file per article, with front matter |
 | `crisp-helpdesk.csv` | Spreadsheet review copy |
-| `crisp-ai-instructions.md` | Paste this into the Crisp AI assistant instructions |
+| `crisp-ai-instructions.md` | Full reference rules (too long for Crisp's 1,000-character field) |
+| `crisp-ai-instructions-1000.md` | Paste this exact 847-character version into Crisp AI |
 | `import-crisp-mcp.py` | Creates the article tree through the Crisp MCP server |
 | `README.md` | This file |
 
