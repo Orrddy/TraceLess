@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import os
 import sys
 import urllib.error
@@ -88,7 +89,19 @@ class McpClient:
             pass
 
     def tool(self, name: str, arguments: dict):
-        result = self.call("tools/call", {"name": name, "arguments": arguments})
+        last_error = None
+        for attempt in range(5):
+            try:
+                result = self.call("tools/call", {"name": name, "arguments": arguments})
+                break
+            except Exception as error:  # noqa: BLE001 - retry rate limits
+                last_error = error
+                if "rate_limit" not in str(error).lower():
+                    raise
+                time.sleep(8 + attempt * 4)
+        else:
+            raise last_error
+
         if not isinstance(result, dict):
             return result
         if result.get("isError"):
@@ -138,7 +151,9 @@ def main() -> int:
     print(f"Connected to Crisp MCP for {len(articles)} articles.")
     created = 0
     failed = 0
-    for article in articles:
+    for index, article in enumerate(articles, 1):
+        if index > 1:
+            time.sleep(3.5)
         path = article["tree_path"]
         try:
             client.tool(
@@ -148,7 +163,7 @@ def main() -> int:
         except Exception as error:  # noqa: BLE001 - an existing path still gets updated
             message = str(error)
             if "already" not in message.lower() and "exist" not in message.lower():
-                print(f"! create {path}: {message}")
+                print(f"[create] {path}: {message}")
                 failed += 1
                 continue
         try:
@@ -161,10 +176,10 @@ def main() -> int:
                 {"locale": LOCALE, "section": "articles", "tree_path": path, "content": article["body"]},
             )
             created += 1
-            print(f"✓ {path}")
+            print(f"[ok] {path}")
         except Exception as error:  # noqa: BLE001 - report each failed article
             failed += 1
-            print(f"! update {path}: {error}")
+            print(f"[update] {path}: {error}")
 
     print(f"\nImported/updated {created}; failures {failed}.")
     if failed:

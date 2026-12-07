@@ -72,9 +72,13 @@ If you prefer the Crisp editor:
 2. Open each file under `articles/` and copy its body into the matching category.
 3. Or use `all-articles.md` as the copy source and split at the category markers.
 
-After importing, review the generated public Help Center for broken formatting,
-category order and duplicate articles. Crisp AI should be trained/refreshed on
-the Helpdesk after the final review.
+After importing, **publish the imported articles** from the Crisp Helpdesk editor.
+The MCP tools create/update draft pages but do not expose a publish action. The
+public Help Center only shows published articles.
+
+Then review the public Help Center for broken formatting, category order and
+duplicate articles. Crisp AI should be trained/refreshed on the Helpdesk after
+the final review and after the pages are published.
 
 ## Suggested Crisp AI greeting
 

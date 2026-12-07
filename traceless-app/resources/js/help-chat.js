@@ -77,6 +77,7 @@ export function initHelpChat() {
             script.crossOrigin = 'anonymous';
             script.onload = () => {
                 root.classList.remove('is-loading');
+                window.$crisp.push(['config', 'hide:launcher', [true]]);
                 window.$crisp.push(['do', 'chat:open']);
             };
             script.onerror = () => {
