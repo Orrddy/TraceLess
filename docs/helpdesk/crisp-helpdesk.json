@@ -1,0 +1,246 @@
+{
+  "helpdesk": "TraceLess",
+  "locale": "en",
+  "generated": "2026-12-07",
+  "categories": [
+    {
+      "slug": "start-here",
+      "title": "Start here",
+      "description": "What TraceLess is, how to sign in and how to run your first check."
+    },
+    {
+      "slug": "scans-and-sources",
+      "title": "Scans and sources",
+      "description": "Quick scan, snapshot and deep scan behaviour, coverage and timing."
+    },
+    {
+      "slug": "results-and-evidence",
+      "title": "Results and evidence",
+      "description": "How to read a finding, an unknown result and an evidence record."
+    },
+    {
+      "slug": "removal-and-monitoring",
+      "title": "Removal and monitoring",
+      "description": "What removal guidance covers and how reappearance alerts work."
+    },
+    {
+      "slug": "privacy-and-account",
+      "title": "Privacy and account",
+      "description": "Public-source boundaries, data retention, export and deletion."
+    },
+    {
+      "slug": "beta-and-support",
+      "title": "Beta and support",
+      "description": "Pricing during beta, Nigeria sources and how to get help."
+    }
+  ],
+  "articles": [
+    {
+      "category": "Start here",
+      "category_slug": "start-here",
+      "slug": "what-is-traceless",
+      "title": "What is TraceLess?",
+      "summary": "TraceLess is a consent-gated tool for seeing the public information that connects to your identity.",
+      "body": "TraceLess is a privacy tool that shows you the public footprint connected to an identity you own or are authorised to check.\n\nIt looks at **public profiles, public directories and public record sources**. It does not use private accounts, passwords, purchased breach dumps or dark-web markets.\n\nTraceLess helps you:\n\n- discover public profiles and records connected to your identifiers\n- understand why a match exists, with its source and evidence\n- follow a guided removal path\n- monitor for new or reappearing public records\n\nThe beta is free. There is no account password: sign-in uses an email one-time code.",
+      "tree_path": "start-here/what-is-traceless.md"
+    },
+    {
+      "category": "Start here",
+      "category_slug": "start-here",
+      "slug": "create-account-and-sign-in",
+      "title": "Create an account and sign in",
+      "summary": "TraceLess is passwordless. Enter your email, receive a single-use code and continue.",
+      "body": "TraceLess does not use passwords.\n\n1. Choose **Create account**.\n2. Enter your email address.\n3. Check your inbox for a single-use sign-in code.\n4. Enter the code to continue.\n\nCodes are short-lived, single-use and stored only as a hash. Repeated incorrect attempts are rate-limited. If a code does not arrive, check spam/junk and request a new one after the cooldown.\n\nIf you cannot sign in, email **traceless@orrddy.store** and include the email address you used. Never send a password or a sign-in code to support.",
+      "tree_path": "start-here/create-account-and-sign-in.md"
+    },
+    {
+      "category": "Start here",
+      "category_slug": "start-here",
+      "slug": "run-your-first-quick-scan",
+      "title": "Run your first quick scan",
+      "summary": "The free quick scan checks one public username against ten social sources, plus email registration on four of them.",
+      "body": "Go to **Quick scan** and provide:\n\n- your first name\n- your email\n- one public username\n- the ownership/consent confirmation\n\nThe check runs against **ten public social sources**. Username results and email-registration results are shown together where the source supports an email check.\n\nThe quick scan:\n\n- requires no account or password\n- takes roughly 20–60 seconds\n- is rate-limited to **2 checks per IP per 10 minutes**\n- is saved to a private admin audit record before results are shown\n\nA quick scan is a first look, not a full report. Deep scans and monitoring require an account.",
+      "tree_path": "start-here/run-your-first-quick-scan.md"
+    },
+    {
+      "category": "Start here",
+      "category_slug": "start-here",
+      "slug": "set-up-your-identity",
+      "title": "Set up an identity and record consent",
+      "summary": "Deep scans require an identity profile and explicit authorisation from the person being checked.",
+      "body": "Before a deep scan, create an identity profile with the information you want checked and confirm that it is yours or that you have explicit permission to check it.\n\nConsent is stored with a timestamp. It is revalidated before queued scans run.\n\nYou can withdraw consent by deleting the identity or your account. Deleting an identity removes its scan data according to the retention rules described in **What data does TraceLess store?**\n\nOnly check identities you own or are authorised to monitor.",
+      "tree_path": "start-here/set-up-your-identity.md"
+    },
+    {
+      "category": "Scans and sources",
+      "category_slug": "scans-and-sources",
+      "slug": "quick-scan-sources",
+      "title": "Which sources does the quick scan check?",
+      "summary": "The quick scan checks Facebook, Instagram, X, LinkedIn, TikTok, YouTube, Reddit, Telegram, Snapchat and Pinterest.",
+      "body": "The quick scan checks these ten public social sources:\n\n1. Facebook\n2. Instagram\n3. X\n4. LinkedIn\n5. TikTok\n6. YouTube\n7. Reddit\n8. Telegram\n9. Snapchat\n10. Pinterest\n\nEmail-registration checks are available on only four of those sources: **Facebook, Instagram, X and Pinterest**. The other six are username-only.\n\nThe source list comes from public profile/registration checks. A missing result is not proof that no account exists anywhere on the internet.",
+      "tree_path": "scans-and-sources/quick-scan-sources.md"
+    },
+    {
+      "category": "Scans and sources",
+      "category_slug": "scans-and-sources",
+      "slug": "deep-scan-explained",
+      "title": "How does a deep scan work?",
+      "summary": "A deep scan checks up to five usernames, one email and one phone against a much larger public-source set, with a two-hour server budget.",
+      "body": "A deep scan is the full public-surface check. It can check:\n\n- up to **5 usernames**\n- **1 email**\n- **1 phone number**\n\nThe worst-case budget is **3,890 public probes**: 5 × 733 account probes, plus 220 email-registration services, plus 5 phone-registration probes.\n\nThe scan has a **two-hour server window**. You do not need to stay on the page. Results are held until the scan completes and can be viewed on any signed-in device.\n\nIf a scan exceeds the budget or cannot complete, it fails with a clear message rather than returning invented results.",
+      "tree_path": "scans-and-sources/deep-scan-explained.md"
+    },
+    {
+      "category": "Scans and sources",
+      "category_slug": "scans-and-sources",
+      "slug": "snapshot-vs-deep",
+      "title": "Snapshot scan vs deep scan",
+      "summary": "A snapshot is a small curated check. A deep scan is the broad public-source sweep.",
+      "body": "**Snapshot scan**\n\n- up to 5 usernames\n- 23 curated public-profile sites\n- faster, smaller result set\n- useful for a quick review of the main social surface\n\n**Deep scan**\n\n- up to 5 usernames\n- one email and one phone number\n- 733 account modules plus 220 email-registration services plus 5 phone probes\n- worst-case 3,890 probes\n- up to two hours\n\nBoth are available during the free beta. Both use public sources only.",
+      "tree_path": "scans-and-sources/snapshot-vs-deep.md"
+    },
+    {
+      "category": "Scans and sources",
+      "category_slug": "scans-and-sources",
+      "slug": "email-check-coverage",
+      "title": "Why are email checks available on only four quick-scan sources?",
+      "summary": "Only Facebook, Instagram, X and Pinterest expose a usable public email-registration signal in the quick scan.",
+      "body": "The ten quick-scan sites are not equal. Only four expose a public email-registration check that TraceLess can query without bypassing authentication:\n\n- Facebook\n- Instagram\n- X\n- Pinterest\n\nLinkedIn, TikTok, YouTube, Reddit, Telegram and Snapchat are username-only in the quick scan. The UI labels them **Not available** instead of pretending an email check ran.\n\nDeep scans include a separate, larger email-registration set. A quick-scan email result only covers the four supported sources.",
+      "tree_path": "scans-and-sources/email-check-coverage.md"
+    },
+    {
+      "category": "Scans and sources",
+      "category_slug": "scans-and-sources",
+      "slug": "why-scans-take-time",
+      "title": "Why can a deep scan take up to two hours?",
+      "summary": "Deep scans make many independent public checks, and sources can be slow, rate-limited or blocked.",
+      "body": "A deep scan is not a single lookup. It checks many public sources independently. Some respond quickly; others rate-limit, require browser-like requests, or fail intermittently.\n\nThe server allows up to **two hours** for the complete sweep. This is a ceiling, not a promise that every scan takes two hours.\n\n- You can close the page and return later.\n- The countdown is stored server-side.\n- Results appear when the scan completes.\n- Sources that cannot be verified are shown as **could not verify**, not as “not found.”\n\nIf the scanner hits its budget, the scan fails cleanly and explains why.",
+      "tree_path": "scans-and-sources/why-scans-take-time.md"
+    },
+    {
+      "category": "Results and evidence",
+      "category_slug": "results-and-evidence",
+      "slug": "found-not-found-unverified",
+      "title": "What do “found”, “no public match” and “could not verify” mean?",
+      "summary": "A public match has evidence. No match means that source returned no profile. Unverified means the source did not give a reliable answer.",
+      "body": "- **Public match / found**: the source returned a public profile or record that matched the identifier.\n- **No public match / not found**: the source gave a clean negative response.\n- **Could not verify / unverified**: the request was blocked, timed out, returned an error or did not match the expected rule. This is **not** proof of absence.\n- **Not available**: that source does not support this type of check.\n\nTreat unverified results as “unknown”, not as “safe”. Open the evidence on a match to see the source and the check that produced it.",
+      "tree_path": "results-and-evidence/found-not-found-unverified.md"
+    },
+    {
+      "category": "Results and evidence",
+      "category_slug": "results-and-evidence",
+      "slug": "deleted-profile-still-appears",
+      "title": "Why does a profile I deleted still appear?",
+      "summary": "Search engines, mirrors and third-party copies can keep a public record after the original profile is removed.",
+      "body": "A deleted profile can still appear because:\n\n- search engines cache the page\n- directories and people-search sites copy public data\n- the site itself may delay deletion\n- another public profile or page may contain the same handle or details\n- TraceLess may be reading a public record from a different source\n\nCheck the source URL in the evidence. If the original is gone but a mirror remains, removal may need to target the mirror. Removal is never guaranteed; TraceLess provides a guided path rather than an automated deletion promise.",
+      "tree_path": "results-and-evidence/deleted-profile-still-appears.md"
+    },
+    {
+      "category": "Results and evidence",
+      "category_slug": "results-and-evidence",
+      "slug": "evidence-behind-findings",
+      "title": "What evidence does TraceLess keep for a finding?",
+      "summary": "Each finding is tied to a source, a check rule, a URL and a timestamp; the evidence is used to justify the match.",
+      "body": "TraceLess does not ask you to trust an unexplained match.\n\nA finding records the source, the public identifier, the category, the matched URL and the check evidence. The report presents the finding with its source and a stated confidence level.\n\nEvidence helps you:\n\n- confirm that the record is really about your identifier\n- see where it was found\n- decide whether to review, remove or monitor it\n\nA match is an observation about a public source, not a legal conclusion about identity.",
+      "tree_path": "results-and-evidence/evidence-behind-findings.md"
+    },
+    {
+      "category": "Results and evidence",
+      "category_slug": "results-and-evidence",
+      "slug": "reports-and-downloads",
+      "title": "How do reports and download links work?",
+      "summary": "Reports are HTML dossiers with a signed download link that expires after 24 hours.",
+      "body": "A completed deep scan can generate a report dossier. The report summarises findings, sources and removal guidance.\n\nDownload links are **signed and expire after 24 hours**. If a link has expired, open the report again from the account and request a new download.\n\nReports can also be regenerated if data changes. Do not share a signed download link publicly; anyone with the link can access the report until it expires.",
+      "tree_path": "results-and-evidence/reports-and-downloads.md"
+    },
+    {
+      "category": "Removal and monitoring",
+      "category_slug": "removal-and-monitoring",
+      "slug": "guided-removal",
+      "title": "Does TraceLess remove content automatically?",
+      "summary": "No. TraceLess provides guided removal instructions and tracks progress; it does not guarantee or automate deletion.",
+      "body": "TraceLess currently provides **guided removal**, not an automated removal engine.\n\nFor each finding, you get a suggested path: review the source, use the site’s own removal or privacy process, and record what you submitted. TraceLess tracks the task so you can see progress.\n\nTraceLess cannot guarantee that a site will remove content. A site may reject a request, require identity proof, or keep a record under its own policy. Never send a password or one-time code to a site or to support.",
+      "tree_path": "removal-and-monitoring/guided-removal.md"
+    },
+    {
+      "category": "Removal and monitoring",
+      "category_slug": "removal-and-monitoring",
+      "slug": "monitoring-and-alerts",
+      "title": "How does monitoring work?",
+      "summary": "TraceLess can run recurring public-source checks and alert you when new or reappearing findings appear.",
+      "body": "Monitoring re-checks the identity’s public surface on a recurring schedule. The backend dispatches checks hourly; alerts are queued when new or reappearing findings are detected.\n\nDuring the free beta, monitoring is available to active accounts. You can pause or resume monitoring from the account settings where shown.\n\nMonitoring is not real-time surveillance of private activity. It only checks public sources within the configured scope.",
+      "tree_path": "removal-and-monitoring/monitoring-and-alerts.md"
+    },
+    {
+      "category": "Privacy and account",
+      "category_slug": "privacy-and-account",
+      "slug": "public-sources-only",
+      "title": "Does TraceLess use private accounts, breaches or the dark web?",
+      "summary": "No. TraceLess checks public sources only and does not use passwords, private inboxes, dark-web markets or purchased breach data.",
+      "body": "TraceLess is deliberately limited to public sources.\n\nIt does **not**:\n\n- ask for or use social media passwords\n- access private inboxes or private accounts\n- buy or use leaked credential databases\n- search dark-web markets\n- bypass paywalls or authentication\n\nThe quick scan checks public social sources. Deep scans use public social, developer and email-registration sources. Credential/breach monitoring is **not connected** in v1.0; the product says so rather than implying a check exists.",
+      "tree_path": "privacy-and-account/public-sources-only.md"
+    },
+    {
+      "category": "Privacy and account",
+      "category_slug": "privacy-and-account",
+      "slug": "what-data-traceless-stores",
+      "title": "What data does TraceLess store?",
+      "summary": "TraceLess stores account data, public identifiers, scan results, evidence, audit events and, for guest quick scans, a private admin record.",
+      "body": "TraceLess stores what is needed to provide the service:\n\n- **Account data**: name, email, hashed one-time sign-in codes, delivery metadata, sign-in/audit events.\n- **Identity data**: the public identifiers and region you submit, plus recorded consent.\n- **Scan data**: checks, source outcomes, findings, evidence and reports.\n- **Guest quick scan data**: name, email, username, source outcomes, green-source names and match counts in a private admin audit record.\n\nTraceLess does not store account passwords. It does not collect third-party passwords, private messages or non-public government identifiers.\n\nDefault retention periods are approximately:\n\n- scan telemetry: 365 days\n- reports: 730 days\n- audit events: 1,095 days\n- outbound email records: 90 days\n\nYou can purge scan data or delete your account from Settings.",
+      "tree_path": "privacy-and-account/what-data-traceless-stores.md"
+    },
+    {
+      "category": "Privacy and account",
+      "category_slug": "privacy-and-account",
+      "slug": "export-or-delete-data",
+      "title": "How do I export or delete my data?",
+      "summary": "Use Settings to export your account data, purge scan data or delete your account.",
+      "body": "Signed-in users can manage their data from **Settings**.\n\n- **Export my data** downloads a copy of the account data.\n- **Purge scan data** permanently removes scan findings and reports from the account.\n- **Delete account** removes the account and associated stored records after confirmation.\n\nDeleting your account does not remove public records from third-party sites; it removes TraceLess account data. Some records may remain in backups or legal/security logs for the applicable retention period.\n\nIf you cannot sign in, contact **traceless@orrddy.store** from the email address on the account. Do not send passwords or OTP codes.",
+      "tree_path": "privacy-and-account/export-or-delete-data.md"
+    },
+    {
+      "category": "Privacy and account",
+      "category_slug": "privacy-and-account",
+      "slug": "passwordless-security",
+      "title": "How does passwordless sign-in protect my account?",
+      "summary": "TraceLess uses single-use email codes, rate limits and short expiries. There is no account password to steal.",
+      "body": "There is no account password to leak or reuse.\n\nSign-in uses a single-use email code. Codes are stored only as a hash, expire quickly and lock after repeated failures. Requests and verification are rate-limited.\n\nEvery scan is consent-gated and ownership-scoped. Reports use signed, expiring download links.\n\nIf you receive a sign-in code you did not request, do not share it and consider securing your email account.",
+      "tree_path": "privacy-and-account/passwordless-security.md"
+    },
+    {
+      "category": "Beta and support",
+      "category_slug": "beta-and-support",
+      "slug": "free-beta-pricing",
+      "title": "Is TraceLess free?",
+      "summary": "Yes. The public beta is free and does not require a card. Paid subscriptions are planned for v2.0.",
+      "body": "TraceLess is currently in a **free public beta**.\n\n- No payment card is required.\n- Snapshot scans, deep scans, monitoring and reports are available during the beta.\n- Billing and paid plans are not built yet; they are planned for v2.0.\n\nFree beta availability can change as the product moves toward paid plans. Any change will be announced before billing starts.",
+      "tree_path": "beta-and-support/free-beta-pricing.md"
+    },
+    {
+      "category": "Beta and support",
+      "category_slug": "beta-and-support",
+      "slug": "nigeria-public-sources",
+      "title": "Does TraceLess cover Nigerian public sources?",
+      "summary": "TraceLess checks public sources that are in its supported scan set, including public Nigeria profile sources such as Nairaland.",
+      "body": "TraceLess is built for public-web checks across supported global and regional sources.\n\nPublic Nigeria profile sources such as **Nairaland** can be included in deep scans. The source set is deliberately limited to public profiles and directories.\n\nTraceLess v1.0 does **not** provide automated NIN, INEC PVC or CAC identity lookups. NIN is not a public identifier dataset; PVC verification is a self-service process; and CAC is an entity registry, not a person-lookup service. Do not treat a search result as a government identity verification.",
+      "tree_path": "beta-and-support/nigeria-public-sources.md"
+    },
+    {
+      "category": "Beta and support",
+      "category_slug": "beta-and-support",
+      "slug": "contact-support",
+      "title": "How do I contact TraceLess support?",
+      "summary": "Email traceless@orrddy.store or use the chat launcher when live support is configured.",
+      "body": "For help, email **traceless@orrddy.store**.\n\nInclude:\n\n- the email address on your account\n- the scan reference or report reference, if you have one\n- what you expected and what happened\n- the browser/device you used\n\nDo **not** send:\n\n- your password (there is none)\n- a one-time sign-in code\n- private government identifiers\n- full payment details\n\nThe chat launcher loads Crisp only after you click it. If the chat is unavailable, email is the fallback.",
+      "tree_path": "beta-and-support/contact-support.md"
+    },
+    {
+      "category": "Beta and support",
+      "category_slug": "beta-and-support",
+      "slug": "troubleshooting-unverified",
+      "title": "Why does a scan show “could not verify” or blocked sources?",
+      "summary": "Some public sources block automated requests or return ambiguous responses. TraceLess marks them unknown rather than guessing.",
+      "body": "A source may return **could not verify** when it:\n\n- blocks the request\n- times out\n- returns an unusual HTML page\n- requires a login\n- changes its response format\n\nTraceLess does not convert a blocked check into “no match”. That would be misleading.\n\nWhat to do:\n\n1. Read the source note in the result.\n2. Re-run later if the source may recover.\n3. Use the profile URL if one is shown.\n4. Treat unverified as unknown, not safe.\n\nIf a whole scan fails, check the service status and try again. Repeated failures may be a source-side block rather than a TraceLess account issue.",
+      "tree_path": "beta-and-support/troubleshooting-unverified.md"
+    }
+  ]
+}

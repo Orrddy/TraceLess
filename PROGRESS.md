@@ -482,3 +482,16 @@ docs: README.md (status/log), this file, BRAND.md (design reference)
   WebSockets and frames.
 - Helpdesk/AI training remains pending because the Crisp workspace has no
   Knowledge Base configured yet.
+
+### 2026-12-07 — Crisp Help Center knowledge base
+
+- Curated 23 answer-first articles across six categories for Crisp Knowledge
+  Base: start here, scans/sources, results/evidence, removal/monitoring,
+  privacy/account and beta/support.
+- Added paste-ready ll-articles.md, structured crisp-helpdesk.json, a CSV
+  review copy, Crisp AI instructions and a dry-run-tested MCP importer.
+- Content uses verified limits only: 10 quick-scan sources, 4 email-supported
+  sources, deep scan 3,890 worst-case probes, public sources only, free beta.
+- Crisp workspace still has no Helpdesk configured and the supplied REST API
+  key is rejected as invalid; the MCP token works. Production was rolled back
+  from the dead chat launcher until the website/chatbox is configured.
