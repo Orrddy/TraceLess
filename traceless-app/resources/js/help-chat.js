@@ -23,6 +23,15 @@ export function initHelpChat() {
     let idleTimer = null;
     let noteTimer = null;
 
+    const hideDefaultLauncher = () => {
+        document.querySelectorAll('.crisp-client .cc-13wro').forEach((launcher) => {
+            if (launcher instanceof HTMLElement) {
+                launcher.style.setProperty('display', 'none', 'important');
+                launcher.setAttribute('aria-hidden', 'true');
+            }
+        });
+    };
+
     const setOpen = (open) => {
         button.setAttribute('aria-expanded', open ? 'true' : 'false');
         root.classList.toggle('is-chat-open', open);
@@ -79,6 +88,12 @@ export function initHelpChat() {
                 root.classList.remove('is-loading');
                 window.$crisp.push(['config', 'hide:launcher', [true]]);
                 window.$crisp.push(['do', 'chat:open']);
+                hideDefaultLauncher();
+                window.setTimeout(hideDefaultLauncher, 1200);
+                window.setTimeout(hideDefaultLauncher, 4000);
+                const launcherObserver = new MutationObserver(hideDefaultLauncher);
+                launcherObserver.observe(document.body, { childList: true, subtree: true });
+                window.setTimeout(() => launcherObserver.disconnect(), 12000);
             };
             script.onerror = () => {
                 root.classList.remove('is-loading');
@@ -91,6 +106,7 @@ export function initHelpChat() {
         }
 
         window.clearTimeout(idleTimer);
+        hideDefaultLauncher();
     };
 
     button.addEventListener('click', () => {

@@ -2161,6 +2161,7 @@ html.intro-gate-pending .tl-help { display: none !important; }
 
 /* Crisp renders its own launcher once the script loads. Hide that duplicate;
    the TraceLess "Ask me anything" control owns the entry point. */
-.crisp-client .cc-13wro {
+#crisp-chatbox .crisp-client .cc-13wro,
+html body .crisp-client .cc-13wro {
     display: none !important;
 }
