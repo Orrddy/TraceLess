@@ -134,6 +134,7 @@
         </div>
     </footer>
 
-    @livewireScripts
+    @include('partials.help-chat')
+@livewireScripts
 </body>
 </html>

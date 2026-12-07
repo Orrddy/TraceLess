@@ -3,6 +3,7 @@ import './ambient-scene';
 import { initLiveClocks } from './live-clock';
 import { initPageLoader } from './page-loader';
 import { initAppNav } from './app-nav';
+import { initHelpChat } from './help-chat';
 
 // Alpine.js is bundled and initialised by Livewire 3. Custom Alpine components
 // are registered from Blade via `Alpine.data(...)` inside `alpine:init` when needed.
@@ -48,3 +49,8 @@ initPageLoader();
 
 // Same-origin SPA navigation and immediate action feedback.
 initAppNav();
+
+  // Crisp is loaded only after an explicit chat click.
+  if (document.querySelector('[data-help-chat]')) {
+      initHelpChat();
+  }

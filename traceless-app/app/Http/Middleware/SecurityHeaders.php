@@ -48,16 +48,17 @@ class SecurityHeaders
     {
         return implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-            "font-src 'self' https://fonts.gstatic.com data:",
-            "img-src 'self' data:",
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.crisp.chat",
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.crisp.chat",
+            "font-src 'self' https://fonts.gstatic.com https://*.crisp.chat data:",
+            "img-src 'self' https://*.crisp.chat data:",
             "media-src 'self'",
-            "connect-src 'self' ws: wss: https://api.pwnedpasswords.com https://ipinfo.io",
+            "connect-src 'self' ws: wss: https://*.crisp.chat wss://*.crisp.chat https://api.pwnedpasswords.com https://ipinfo.io",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",
             "frame-ancestors 'none'",
+            "frame-src 'self' https://*.crisp.chat",
         ]);
     }
 }

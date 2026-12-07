@@ -460,3 +460,25 @@ docs: README.md (status/log), this file, BRAND.md (design reference)
   class by default and use a dark browser theme-color.
 - An explicit light selection in localStorage is still respected; the existing
   toggle updates the stored choice, theme class and browser chrome.
+
+### 2026-12-07 — PUBLIC SURFACE launch film
+
+- Built a 30s cinematic launch film in rag-output/cinematic/.
+- Hyperframes-authored composition, deterministic Chromium frame renderer, live
+  Three.js Earth, real product UI, GSAP camera/scene timeline.
+- Original VO plus synthesized sound design; 48 kHz/24-bit master at -13.9 LUFS /
+  -1.0 dBTP.
+- Delivered 4K and 1080p H.264/AAC files, poster and storyboard.
+
+### 2026-12-07 — Crisp help launcher
+
+- Added a bottom-right “Ask me anything” launcher on marketing, auth, quick-scan
+  and signed-in app layouts.
+- Crisp is not loaded on paint; the script and third-party cookies are created
+  only after an explicit chat click.
+- The custom launcher pulses three times at most after an idle/error confusion
+  signal, respects reduced motion and never loops.
+- CSP now allows only the Crisp domains needed for script, styles, fonts, images,
+  WebSockets and frames.
+- Helpdesk/AI training remains pending because the Crisp workspace has no
+  Knowledge Base configured yet.

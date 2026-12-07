@@ -31,6 +31,7 @@ class SecurityHeadersTest extends TestCase
         $this->assertStringContainsString("base-uri 'self'", $csp);
         $this->assertStringContainsString("form-action 'self'", $csp);
         $this->assertStringContainsString("frame-ancestors 'none'", $csp);
+        $this->assertStringContainsString('https://*.crisp.chat', $csp);
     }
 
     public function test_hsts_is_not_sent_over_plain_http(): void

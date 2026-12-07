@@ -282,6 +282,7 @@
         <span x-text="toastMsg"></span>
     </div>
 
-    @livewireScripts
+    @include('partials.help-chat')
+@livewireScripts
 </body>
 </html>
