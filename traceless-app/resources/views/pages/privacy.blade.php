@@ -41,7 +41,7 @@
             </section>
             <section>
                 <h2 class="font-editorial text-2xl text-ink">6. Your rights</h2>
-                <p class="mt-2">Depending on your jurisdiction you may request access, correction, export, deletion, restriction or objection. Use the in-app export and deletion tools, or contact the operator of this deployment. You may also lodge a complaint with your local data protection authority.</p>
+                <p class="mt-2">Depending on your jurisdiction you may request access, correction, export, deletion, restriction or objection. Use the in-app export and deletion tools, or email <a href="mailto:traceless@orrddy.store" class="text-electric-blue hover:underline">traceless@orrddy.store</a>. You may also lodge a complaint with your local data protection authority.</p>
             </section>
             <section>
                 <h2 class="font-editorial text-2xl text-ink">7. Security</h2>
@@ -49,7 +49,7 @@
             </section>
             <section>
                 <h2 class="font-editorial text-2xl text-ink">8. Contact</h2>
-                <p class="mt-2">Privacy questions should go to the operator of this TraceLess deployment. Do not send passwords or identity documents by email.</p>
+                <p class="mt-2">Privacy questions should go to <a href="mailto:traceless@orrddy.store" class="text-electric-blue hover:underline">traceless@orrddy.store</a>. Do not send passwords or identity documents by email.</p>
             </section>
         </div>
 

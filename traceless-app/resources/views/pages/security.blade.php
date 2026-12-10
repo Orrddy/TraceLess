@@ -50,7 +50,7 @@
 
         <section class="mt-10 rounded-2xl border border-hairline bg-elevated p-6">
             <p class="mono-label">Responsible disclosure</p>
-            <p class="mt-2 font-body text-sm leading-relaxed text-muted">If you find a vulnerability, report it privately to the operator of this deployment with reproduction steps. Do not access other users' data, run destructive tests, or publish details before a fix is available.</p>
+            <p class="mt-2 font-body text-sm leading-relaxed text-muted">If you find a vulnerability, report it privately to <a href="mailto:traceless@orrddy.store" class="text-electric-blue hover:underline">traceless@orrddy.store</a> with reproduction steps. Do not access other users' data, run destructive tests, or publish details before a fix is available.</p>
         </section>
     </div>
 @endsection

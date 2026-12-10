@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+BACKUP_DIR=/var/backups/traceless
+STAMP=$(date +%F)
+VOLUME=traceless_traceless_data
+mkdir -p "$BACKUP_DIR"
+chmod 700 "$BACKUP_DIR"
+
+# Prevent overlapping runs.
+exec 9>/var/lock/traceless-backup.lock
+flock -n 9 || exit 0
+
+# Real database dump (Neon Postgres).
+DB_URL=$(grep '^DB_URL=' /opt/traceless/.env.production | head -1 | cut -d= -f2-)
+DB_URL=${DB_URL#\"}
+DB_URL=${DB_URL%\"}
+if [ -z "$DB_URL" ]; then
+  echo "ERROR: DB_URL missing" >&2
+  exit 1
+fi
+export PGSSLMODE=require
+pg_dump --no-owner --no-privileges --format=custom \
+  --file="$BACKUP_DIR/db-$STAMP.dump.partial" "$DB_URL"
+mv "$BACKUP_DIR/db-$STAMP.dump.partial" "$BACKUP_DIR/db-$STAMP.dump"
+chmod 600 "$BACKUP_DIR/db-$STAMP.dump"
+
+# Production environment, root-only.
+install -m 600 /opt/traceless/.env.production "$BACKUP_DIR/env-$STAMP"
+chmod 600 "$BACKUP_DIR/env-$STAMP"
+
+# Application storage volume.
+docker run --rm -v "$VOLUME":/data:ro -v "$BACKUP_DIR":/backup alpine \
+  sh -c 'tar czf "/backup/data-$(date +%F).tar.gz" -C /data .'
+chmod 600 "$BACKUP_DIR/data-$STAMP.tar.gz"
+
+# Keep 14 days of every artifact.
+find "$BACKUP_DIR" -type f -mtime +14 -delete
+echo "backup complete: $STAMP db=$(du -h "$BACKUP_DIR/db-$STAMP.dump" | cut -f1)"

@@ -59,6 +59,7 @@ class SecurityHeaders
             "form-action 'self'",
             "frame-ancestors 'none'",
             "frame-src 'self' https://*.crisp.chat",
+            "worker-src 'self' blob:",
         ]);
     }
 }

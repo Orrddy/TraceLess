@@ -38,7 +38,11 @@
                 <p class="mt-2">You may delete your account at any time. We may suspend or terminate accounts that breach these terms. On termination, data is removed subject to legal retention and backup cycles.</p>
             </section>
             <section>
-                <h2 class="font-editorial text-2xl text-ink">8. Open-source attribution</h2>
+                <h2 class="font-editorial text-2xl text-ink">8. Contact</h2>
+                <p class="mt-2">Questions about these terms go to <a href="mailto:traceless@orrddy.store" class="text-electric-blue hover:underline">traceless@orrddy.store</a>.</p>
+            </section>
+            <section>
+                <h2 class="font-editorial text-2xl text-ink">9. Open-source attribution</h2>
                 <p class="mt-2">Username discovery builds on WhatsMyName (CC BY-SA 4.0) and user-scanner (MIT). Those projects remain the property of their authors; TraceLess does not claim ownership of upstream datasets.</p>
             </section>
         </div>

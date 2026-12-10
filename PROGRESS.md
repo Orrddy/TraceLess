@@ -495,3 +495,17 @@ docs: README.md (status/log), this file, BRAND.md (design reference)
 - Crisp workspace still has no Helpdesk configured and the supplied REST API
   key is rejected as invalid; the MCP token works. Production was rolled back
   from the dead chat launcher until the website/chatbox is configured.
+
+### 2026-12-10 — Launch-day hardening
+
+- Verified app, queues, scheduler, certificate and public pages.
+- Crisp AI is live and answered the deep-scan question with the correct 3,890
+  worst-case probe count.
+- Replaced the empty storage-only backup job with a real Neon pg_dump, a
+  root-only env backup and the storage archive. 14-day retention; first dump
+  verified with pg_restore --list.
+- Replaced privacy/terms/security "operator of this deployment" placeholders
+  with traceless@orrddy.store.
+- Allowed Crisp's blob web worker in CSP to remove the console violation.
+- Remaining content task: publish the 23 imported Crisp Help Center drafts and
+  refresh AI training; AI answers already work.
